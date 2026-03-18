@@ -1,37 +1,55 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import appLogo from '/favicon.svg'
-import PWABadge from './PWABadge.jsx'
-import './App.css'
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={appLogo} className="logo" alt="section pwa logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app">
+
+      {/* Header */}
+      <div className="header">
+        <h1>🚀 Smart Study Hub</h1>
+        <p>Boost your productivity with style ✨</p>
       </div>
-      <h1>section pwa</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+
+      {/* Dashboard Grid */}
+      <div className="dashboard">
+
+        {/* Tasks */}
+        <div className="card">
+          <h2>📋 Tasks</h2>
+          <ul>
+            <li>✔ Complete Assignment</li>
+            <li>📘 Study React</li>
+            <li>🏃 Workout</li>
+          </ul>
+        </div>
+
+        {/* Pomodoro */}
+        <div className="card">
+          <h2>⏱️ Pomodoro</h2>
+          <h1>25:00</h1>
+          <button>Start</button>
+        </div>
+
+        {/* Productivity */}
+        <div className="card">
+          <h2>📊 Productivity</h2>
+          <p>75% Completed</p>
+        </div>
+
+        {/* Mood */}
+        <div className="card">
+          <h2>😊 Mood</h2>
+          <div className="mood">
+            <span>😃</span>
+            <span>😐</span>
+            <span>😴</span>
+          </div>
+        </div>
+
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-      <PWABadge />
-    </>
-  )
+
+    </div>
+  );
 }
 
-export default App
+export default App;
