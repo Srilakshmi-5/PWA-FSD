@@ -1,19 +1,35 @@
+import React, { useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
+  // Initialize theme from localStorage or default to dark
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    return localStorage.getItem("theme") !== "light";
+  });
+
+  useEffect(() => {
+    // Apply theme to the root element for CSS variables to work
+    document.documentElement.setAttribute("data-theme", isDarkMode ? "dark" : "light");
+    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+  }, [isDarkMode]);
+
+  const toggleTheme = () => setIsDarkMode(!isDarkMode);
+
   return (
     <div className="app">
-
       {/* Header */}
       <div className="header">
-        <h1>🚀 Smart Study Hub</h1>
+        <div className="header-top">
+          <h1>🚀 Smart Study Hub</h1>
+          <button className="theme-toggle" onClick={toggleTheme}>
+            {isDarkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+          </button>
+        </div>
         <p>Boost your productivity with style ✨</p>
       </div>
 
       {/* Dashboard Grid */}
       <div className="dashboard">
-
-        {/* Tasks */}
         <div className="card">
           <h2>📋 Tasks</h2>
           <ul>
@@ -23,20 +39,17 @@ function App() {
           </ul>
         </div>
 
-        {/* Pomodoro */}
         <div className="card">
           <h2>⏱️ Pomodoro</h2>
-          <h1>25:00</h1>
-          <button>Start</button>
+          <h1 className="timer-text">25:00</h1>
+          <button className="action-btn">Start</button>
         </div>
 
-        {/* Productivity */}
         <div className="card">
           <h2>📊 Productivity</h2>
-          <p>75% Completed</p>
+          <p className="stat">75% Completed</p>
         </div>
 
-        {/* Mood */}
         <div className="card">
           <h2>😊 Mood</h2>
           <div className="mood">
@@ -45,9 +58,7 @@ function App() {
             <span>😴</span>
           </div>
         </div>
-
       </div>
-
     </div>
   );
 }
